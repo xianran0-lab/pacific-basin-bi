@@ -77,6 +77,21 @@ Without these, the HK Marine tab still works — it fetches live XML and returns
 
 ---
 
+## Analytics (Google Tag Manager)
+
+The site loads Google Tag Manager container `GTM-NQMGCST8` from `index.html`, which forwards page views to GA4 destination `G-1LCZMX9807`.
+
+Tab switches use React state rather than URL changes, so they are pushed to `dataLayer` as a custom `tab_view` event with two parameters:
+
+| Parameter | Example | Description |
+|-----------|---------|-------------|
+| `tab_id` | `market` | Tab identifier |
+| `tab_label` | `Market` | Tab display name |
+
+To collect these tab switches in GA4, add a **Custom Event** trigger for `tab_view` in the GTM container and attach it to a **Google Analytics: GA4 Event** tag. To break them down in reports, register `tab_id` and `tab_label` as event-scoped custom dimensions in GA4.
+
+---
+
 ## Project Structure
 
 ```

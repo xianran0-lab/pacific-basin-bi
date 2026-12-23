@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { trackTabView } from './lib/analytics'
 import OverviewTab from './components/OverviewTab'
 import MarketTab from './components/MarketTab'
 import CostTab from './components/CostTab'
@@ -24,6 +25,16 @@ const tabs: Tab[] = [
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('overview')
+  const lastTrackedTab = useRef<TabId | null>(null)
+
+  useEffect(() => {
+    // Guard against StrictMode's double effect invocation in development.
+    if (lastTrackedTab.current === activeTab) return
+    lastTrackedTab.current = activeTab
+
+    const tab = tabs.find(tab => tab.id === activeTab)
+    if (tab) trackTabView(tab.id, tab.label)
+  }, [activeTab])
 
   return (
     <div 
